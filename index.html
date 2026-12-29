@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff"><title>Мистер Ом VK · Конструктор щита</title>
+<meta name="description" content="Интерактивная компоновка и смета для электрощита на 12–72 модуля.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%232451ef'/%3E%3Cpath d='M6 27h8v-3a9 9 0 1 1 8 0v3h8' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="ui.css?v=8"><link rel="stylesheet" href="editor.css?v=8"></head>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="currentColor"/><path d="M5.5 26.4h8.8v-2.8a9 9 0 1 1 7.4 0v2.8h8.8" fill="none" stroke="#fff" stroke-width="3.1" stroke-linejoin="round"/></svg>Мистер Ом</div>
+<button id="projects" data-i="folder" aria-label="Проекты">Проекты</button>
+<button id="labels" data-i="tag">Маркировка</button>
+<button id="city" title="Выбрать город"><span data-i="pin"></span><span id="cityname"></span><span data-i="down"></span></button>
+<button id="export" data-i="download">Экспорт</button>
+<button id="menu" data-i="menu">Меню</button>
+</header>
+<main>
+<section id="view" aria-label="Редактор щита">
+ <div id="scene">
+  <canvas id="board" tabindex="0" aria-label="Щит. Нажмите на аппарат для выбора или выберите его в списке."></canvas>
+  <div class="top">
+   <div class="float mode"><button id="mode2" data-i="flat" aria-pressed="true">Сборка</button><button id="mode3" data-i="box" aria-pressed="false">3D</button></div>
+   <button id="undo" class="float" data-i="undo">Отменить</button>
+   <button id="redo" class="float" data-i="redo" title="Повторить" hidden></button>
+   <button id="full" class="float" data-i="full" title="Во весь экран"></button>
+  </div>
+  <div id="footTools">
+   <div class="float" id="tools"><button id="minus" data-i="zoomOut" title="Отдалить"></button><button id="plus" data-i="zoomIn" title="Приблизить"></button><button id="fit" data-i="fit">Целиком</button></div>
+   <button id="visibility" class="float" hidden></button>
+   <button id="cover" class="float" data-i="cover" aria-pressed="false">Панель</button>
+  </div>
+  <button id="phaseCaption" hidden></button><div id="message" role="status" hidden></div>
+ </div>
+ <div id="task">
+  <div id="homeBlock">
+   <div id="guide"></div>
+   <div class="primaryActions">
+    <button id="catalog" data-i="plus" class="blue">Добавить аппарат</button>
+    <button id="wiring" data-i="wire">Провода</button>
+   </div>
+  </div>
+  <div id="selection" hidden>
+   <div class="line"><div id="picked" aria-live="polite"></div><button id="cancel" class="finish">Готово</button></div>
+   <div id="edits">
+    <button id="move" data-i="move">Перенести</button>
+    <button id="linkOne" data-i="wire">Подключить</button>
+    <button id="markOne" data-i="tag">Подписать</button>
+    <button id="copy" data-i="copy">Дублировать</button>
+    <button id="remove" data-i="trash">Удалить</button>
+   </div>
+  </div>
+  <div id="moving" hidden>
+   <div class="line"><strong id="moveTitle"></strong><button class="finish" id="stopMove">Отмена</button></div>
+   <p class="hint">Нажмите «+» на щите или номер места.</p>
+   <div id="slots"></div>
+  </div>
+  <div id="wireEditor" hidden>
+   <div class="line"><strong id="wireHint" aria-live="polite"></strong><button id="wireEnd" class="finish">Готово</button></div>
+   <p id="wireLead" class="hint"></p>
+   <div id="wireButtons">
+     <button id="wireChoose" data-i="list">Выбрать из списка</button>
+     <button id="wireCancel" hidden>Назад</button>
+     <button id="wireList" hidden></button>
+     <button id="wireAgain" data-i="plus" hidden>Ещё провод</button>
+     <button id="wireDelete" class="risk" data-i="trash" hidden>Удалить</button>
+   </div>
+   <div id="wireColors"><span>Цвет</span><div id="swatches"></div></div>
+   <small>Эскиз без проверки электрических соединений</small>
+  </div>
+ </div>
+</section>
+<aside>
+ <div class="overview"><div class="line"><h2 id="docname"></h2><button id="newEmpty" data-i="plus">Новый щит</button><button id="more" hidden data-i="more" title="Управление макетом"></button></div>
+ <div class="line boardTools"><button id="changeSize" aria-haspopup="dialog">Размер щита</button><button id="account" aria-label="Автосборка" aria-haspopup="dialog"><span data-i="list"></span><span id="syncState">Автосборка</span></button></div>
+ <div id="loadStrip"><button id="loadRead">Рассчитать нагрузку</button><button id="loadToggle" hidden></button></div><div class="line counts"><span><strong id="used"></strong> модулей</span><span id="available"></span></div>
+ <div id="capacity"></div></div>
+ <div class="line listHeading"><h2>Состав щита</h2><button id="placeList" data-i="list">По местам</button></div>
+ <div id="parts"></div><button id="empty" hidden data-i="plus">Выбрать первый аппарат</button>
+ <button id="price" aria-label="Магазин и цены"><span data-i="shop"></span><span id="pricename"></span><span data-i="edit"></span></button>
+ <small id="saveWarning" role="alert" hidden>Изменения не сохранены. Скачайте проект перед закрытием страницы.</small>
+ <div class="bill line"><div><small id="billtitle"></small><strong id="cost"></strong></div><button id="estimate" data-i="file" class="blue">Смета</button></div>
+ <div class="notice"><span data-i="info"></span>Макет для оценки компоновки. Подключения и подбор защиты не проверяются.</div>
+</aside>
+</main>
+<dialog id="cmdBox" aria-label="Команда для щита">
+ <div class="line"><h2>Сборка по списку</h2><button id="leaveCmd" title="Закрыть" data-i="close"></button></div>
+ <p>Перечислите аппараты через запятую. Перед добавлением проверьте список.</p>
+ <form id="command">
+  <input id="query" type="text" autocomplete="off" placeholder="2 автомата C16, реле, C10" aria-label="Команда для щита" maxlength="360" enterkeyhint="send">
+  <div class="line"><button type="button" id="mic" data-i="mic">Диктовка</button><button type="button" id="help">Примеры</button></div>
+  <button class="blue" id="apply" type="submit" disabled>Применить</button>
+ </form><p id="cmdError" role="status"></p>
+</dialog>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="line"><h2 id="modalTitle"></h2><button id="dismiss" data-i="close" title="Закрыть"></button></div><div id="content"></div></dialog>
+<section id="printdoc" hidden></section>
+<script src="vk-init.js"></script><script src="model.js?v=8"></script><script src="wires.js?v=8"></script><script src="projects.js?v=8"></script><script src="commands.js?v=8"></script><script src="loads.js"></script><script src="app.js?v=8"></script><script src="workshop.js?v=8"></script>
+<script src="cases.js?v=8"></script><script src="mobile.js?v=8"></script><script src="auto.js"></script><script src="editor.js?v=8"></script></body></html>
